@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.database import engine
 from app.models import Kategori
 
-NAMA = ["Makanan Berat", "Minuman", "Camilan", "Kopi dan Kafe"]
+NAMA = ["Nasi", "Mie Bakso", "Minuman", "Jajanan"]
 
 with Session(engine) as db:
     for nama in NAMA:

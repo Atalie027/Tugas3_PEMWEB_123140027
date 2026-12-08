@@ -1,3 +1,5 @@
+from app.ai import Saran, SaranIn, saran_kategori
+
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException
@@ -126,3 +128,7 @@ def hapus_item(item_id: int, db: DB):
         raise HTTPException(status_code=404, detail="Item tidak ditemukan")
     db.delete(item)
     db.commit()
+
+@app.post("/saran-kategori", response_model=Saran)
+async def endpoint_saran_kategori(data: SaranIn):
+    return await saran_kategori(data)
